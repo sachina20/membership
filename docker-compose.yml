@@ -21,12 +21,12 @@ services:
     restart: on-failure
 
   membership-app:
-    build: .
+    build: /Users/sachin/preperation/membership
     container_name: membership-app
     ports:
-      - "8080:8080"
+      - "9090:8080"
     environment:
-      - SPRING_DATA_MONGODB_URI=${MONGODB_URI}
+      - SPRING_DATA_MONGODB_URI=mongodb+srv://sachin8960455860_db_user:clxCv9Je6oozTd8R@personalusercluster01.mdv3qxh.mongodb.net/?appName=personalusercluster01
       - TEMPORAL_TARGET=temporal:7233
     depends_on:
       - temporal
