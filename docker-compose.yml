@@ -1,0 +1,33 @@
+services:
+
+  temporal:
+    image: temporalio/auto-setup:1.27.0
+    container_name: temporal
+    ports:
+      - "7233:7233"
+    environment:
+      - DB=sqlite
+    restart: on-failure
+
+  temporal-ui:
+    image: temporalio/ui:2.34.0
+    container_name: temporal-ui
+    ports:
+      - "8233:8080"
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+    depends_on:
+      - temporal
+    restart: on-failure
+
+  membership-app:
+    build: .
+    container_name: membership-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATA_MONGODB_URI=${MONGODB_URI}
+      - TEMPORAL_TARGET=temporal:7233
+    depends_on:
+      - temporal
+    restart: on-failure
