@@ -19,6 +19,7 @@ public class MembershipWorkflowImpl implements MembershipWorkflow {
     @Override
     public String execute(SubscribeRequest request) {
         String membershipId = activity.createMembership(request);
+        activity.processPayment(membershipId);
         activity.activateMembership(membershipId);
         activity.startExpiryWorkflow(membershipId);
         activity.startTierEvaluationWorkflow(membershipId, request.getUserId());

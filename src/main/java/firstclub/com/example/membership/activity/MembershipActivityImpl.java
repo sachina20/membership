@@ -52,6 +52,22 @@ public class MembershipActivityImpl implements MembershipActivity {
     }
 
     @Override
+    public String processPayment(String membershipId) {
+        UserMembershipEntity membership = findOrThrow(membershipId);
+        var plan = planRepository.findById(membership.getPlanId())
+                .orElseThrow(() -> new RuntimeException("Plan not found"));
+
+        java.math.BigDecimal amount = plan.getPriceByTier().get(membership.getTier());
+        String paymentId = "PAY-" + java.util.UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+
+        // Dummy payment — in production, integrate with a payment gateway here
+        System.out.printf("[PAYMENT] paymentId=%s userId=%s membershipId=%s tier=%s amount=₹%s status=SUCCESS%n",
+                paymentId, membership.getUserId(), membershipId, membership.getTier(), amount);
+
+        return paymentId;
+    }
+
+    @Override
     public void activateMembership(String membershipId) {
         UserMembershipEntity membership = findOrThrow(membershipId);
 

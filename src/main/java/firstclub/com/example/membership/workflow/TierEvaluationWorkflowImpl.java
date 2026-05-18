@@ -21,8 +21,8 @@ public class TierEvaluationWorkflowImpl implements TierEvaluationWorkflow {
     @Override
     public void execute(String membershipId, String userId) {
         while (true) {
-            //Workflow.sleep(Duration.ofDays(30));
-            Workflow.sleep(Duration.ofSeconds(120));
+            Workflow.sleep(Duration.ofDays(30));
+            //Workflow.sleep(Duration.ofSeconds(120)); for testing purpose you can make it to 2 minute to check evalution
             MembershipStatus status = activity.getMembershipStatus(membershipId);
             if (status == MembershipStatus.EXPIRED || status == MembershipStatus.CANCELLED) {
                 break;

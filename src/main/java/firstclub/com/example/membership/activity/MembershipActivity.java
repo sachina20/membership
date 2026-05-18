@@ -9,6 +9,7 @@ import io.temporal.activity.ActivityInterface;
 @ActivityInterface
 public interface MembershipActivity {
     String createMembership(SubscribeRequest request);
+    String processPayment(String membershipId);
     void activateMembership(String membershipId);
     void expireMembership(String membershipId);
     MembershipStatus getMembershipStatus(String membershipId);
